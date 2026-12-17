@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Amrita Lovers Community</title>
+<meta name="claude:search" content="A pink and white campus website for the Amrita Lovers Community with three pages: a home page, a list of quiet campus spots with bookable time slots, and a booking ticket page. Couples pick a spot, a day and an hour, enter both names and get a downloadable ticket card with a code. Peak evening slots are marked.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--surface:#fff;--petal:#fbd3de;--soft:#fdeaf0;--rose:#d63a68;--rose-ink:#fff;--ink:#4a1230;--mute:#8a5a6e;--line:#f2c3d1;--peak:#b3123f;
+--head:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:var(--head);font-weight:800;line-height:1.02;margin:0;letter-spacing:-.02em}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{padding:16px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:800 1.15rem/1 var(--head)}
+.brand svg{width:40px;height:40px}
+.brand small{display:block;font:500 .75rem "DM Sans",sans-serif;color:var(--mute);margin-top:3px}
+nav{display:flex;gap:6px}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;padding:8px 14px;border-radius:999px}
+nav a[aria-current="page"]{background:var(--rose);color:var(--rose-ink)}
+.view[hidden]{display:none}
+.hero{padding:34px 0 40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(2.9rem,12vw,6rem);max-width:9ch}
+.hero p{max-width:34ch;color:var(--mute);font-size:1.1rem;margin:18px 0 26px}
+.blob{position:absolute;right:-60px;top:10px;width:min(52vw,340px);aspect-ratio:1;border-radius:50%;background:var(--petal);z-index:-1}
+.blob.two{right:60px;top:150px;width:min(28vw,170px);background:var(--rose);opacity:.85}
+.btn{display:inline-block;border:0;border-radius:999px;background:var(--rose);color:var(--rose-ink);font:800 1rem var(--head);padding:14px 26px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+section{padding:30px 0}
+h2{font-size:clamp(1.8rem,6vw,2.8rem);margin-bottom:8px}
+.sub{color:var(--mute);margin:0 0 22px}
+.feature{display:block;text-decoration:none;color:var(--rose-ink);background:var(--rose);border-radius:28px;padding:30px 26px}
+.feature h2{margin-bottom:10px}
+.feature p{margin:0 0 18px;max-width:40ch}
+.feature span{display:inline-block;background:var(--rose-ink);color:var(--rose);font:800 1rem var(--head);padding:12px 22px;border-radius:999px}
+.times{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.times b{background:var(--soft);border-radius:14px;padding:10px 16px;font-weight:700}
+.spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.spot{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:16px 18px;font:700 1rem "DM Sans",sans-serif;cursor:pointer}
+.spot:hover,.spot[aria-pressed="true"]{border-color:var(--rose)}
+.spot[aria-pressed="true"]{background:var(--soft)}
+.dir{font-size:.8rem;font-weight:700;background:var(--petal);color:var(--ink);border-radius:999px;padding:3px 10px;white-space:nowrap}
+#book{background:var(--surface);border:2px solid var(--line);border-radius:26px;padding:26px 20px;margin-top:26px}
+.days{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.day{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 16px;font:700 .95rem "DM Sans",sans-serif;cursor:pointer}
+.day[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:var(--rose-ink)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.slot{display:flex;flex-direction:column;gap:2px;text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:10px 14px;font:700 .95rem "DM Sans",sans-serif;cursor:pointer}
+.slot small{font-size:.78rem;font-weight:500;color:var(--mute)}
+.slot.peak small{color:var(--peak);font-weight:700}
+.slot[aria-pressed="true"]{border-color:var(--rose);background:var(--soft)}
+.slot:disabled{opacity:.45;cursor:not-allowed;text-decoration:line-through}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+@media (max-width:520px){.names{grid-template-columns:1fr}}
+label{display:block;font-weight:700;font-size:.9rem;margin-bottom:4px}
+input{width:100%;border:2px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);color:var(--ink);font:400 1rem "DM Sans",sans-serif}
+.msg{margin:14px 0 0;font-weight:500;min-height:1.5em}
+.msg.err{color:var(--peak)}
+.note{background:var(--soft);border-radius:14px;padding:12px 16px;margin-bottom:16px;font-size:.95rem}
+.ticket{max-width:560px;background:var(--surface);border:2px solid var(--rose);border-radius:26px;overflow:hidden}
+.ticket .top{background:var(--rose);color:var(--rose-ink);padding:22px 24px;display:flex;align-items:center;gap:12px}
+.ticket .top svg{width:44px;height:44px;flex:none}
+.ticket .top h3{font-size:1.5rem}
+.ticket .top small{display:block;font:500 .85rem "DM Sans",sans-serif}
+.ticket dl{margin:0;padding:22px 24px;display:grid;grid-template-columns:auto 1fr;gap:10px 18px}
+.ticket dt{color:var(--mute);font-weight:500}
+.ticket dd{margin:0;font-weight:700}
+.ticket .code{border-top:2px dashed var(--line);padding:16px 24px;font:800 1.5rem var(--head);letter-spacing:.12em;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.ticket .code small{font:500 .8rem "DM Sans",sans-serif;letter-spacing:0;color:var(--mute)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+footer{padding:30px 0 40px;color:var(--mute);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 48 48"><path fill="currentColor" d="M24 43C9 31 3 22 3 14.500 3 8.700 7.500 4.500 13 4.500c4.300 0 8.200 2.300 11 6.200 2.800-3.900 6.700-6.200 11-6.200 5.500 0 10 4.200 10 10 0 7.500-6 16.500-21 28.500z"/><path d="M15.500 32 24 14l8.500 18M19.200 26.500h9.600" fill="none" stroke="#fff" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<div class="wrap">
+<header>
+<a class="brand" href="#home" style="color:var(--ink)"><svg style="color:var(--rose)" aria-hidden="true"><use href="#logo"/></svg><span>Amrita Lovers<small>Community</small></span></a>
+<nav><a href="#home" data-v="home">Home</a><a href="#spots" data-v="spots">Spots</a><a href="#ticket" data-v="ticket">My ticket</a></nav>
+</header>
+
+<main>
+<div class="view" id="v-home">
+<div class="hero"><span class="blob" aria-hidden="true"></span><span class="blob two" aria-hidden="true"></span>
+<h1>Amrita Lovers</h1>
+<p>Quiet corners across the campus, saved for you and your partner. Pick a place, pick an hour, and it’s yours.</p>
+<a class="btn" href="#spots">Find a spot</a></div>
+<section>
+<a class="feature" href="#spots"><h2>Amrita Lovers Spots</h2><p>The best places on campus to sit and talk, from the gardens to the Oasis and the Main Ground.</p><span>See the spots</span></a>
+</section>
+<section>
+<h2>Time slots</h2>
+<p class="sub">One hour each, every day. Evenings from 6 to 9 PM are peak time.</p>
+<div class="times"><b>7 to 9 AM</b><b>3 to 6 PM</b><b>6 to 9 PM (peak)</b><b>9 to 10 PM</b></div>
+</section>
+</div>
+
+<div class="view" id="v-spots" hidden>
+<section>
+<h2>Spots on campus</h2>
+<p class="sub">Tap a spot to see its time slots.</p>
+<div class="spots" id="spotList"></div>
+<div id="book" hidden>
+<h2 id="bookTitle"></h2>
+<div class="days" id="days" role="group" aria-label="Choose a day"></div>
+<div class="slots" id="slots" role="group" aria-label="Choose a time slot"></div>
+<div class="names">
+<div><label for="a">Your name</label><input id="a" maxlength="40" autocomplete="off"></div>
+<div><label for="b">Partner’s name</label><input id="b" maxlength="40" autocomplete="off"></div>
+</div>
+<button class="btn" id="go" disabled>Book now</button>
+<p class="msg" id="msg" role="status"></p>
+</div>
+</section>
+</div>
+
+<div class="view" id="v-ticket" hidden>
+<section>
+<h2>Your ticket</h2>
+<div id="tix"></div>
+</section>
+</div>
+</main>
+<footer>Made for the Amrita Lovers Community. Keep the spots clean and be kind to the people around you.</footer>
+</div>
+
+<script>
+const SPOTS=[
+["ee-s","Employee Entrance Garden","South"],["ee-w","Employee Entrance Garden","West"],["ee-e","Employee Entrance Garden","East"],
+["oasis","Oasis","Front"],["oasis-b","Oasis","Back side"],
+["gh","Girls Hostel Garden","Main"],["mbbs-s","MBBS Girls Hostel Garden","South"],["mbbs-w","MBBS Girls Hostel Garden","West"],["mbbs-e","MBBS Girls Hostel Garden","East"],
+["som","School of Medicine","Front side"],["ground","Main Ground","Open"]
+].map(s=>({id:s[0],name:s[1],dir:s[2]}));
+const SLOTS=[[7,"7:00 – 8:00 AM"],[8,"8:00 – 9:00 AM"],[15,"3:00 – 4:00 PM"],[16,"4:00 – 5:00 PM"],[17,"5:00 – 6:00 PM"],[18,"6:00 – 7:00 PM"],[19,"7:00 – 8:00 PM"],[20,"8:00 – 9:00 PM"],[21,"9:00 – 10:00 PM"]].map(s=>({id:"h"+s[0],h:s[0],label:s[1],peak:s[0]>=18&&s[0]<=20}));
+const $=id=>document.getElementById(id);
+let db=null,dl=null,booked=new Set(),spot=null,day=0,slot=null,busy=false,ticket=null;
+try{ticket=JSON.parse(localStorage.getItem("alc-ticket")||"null")}catch(e){}
+
+function dkey(o){const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function dlabel(o){if(o===0)return"Today";if(o===1)return"Tomorrow";return new Date(Date.now()+o*864e5).toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})}
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+const bid=s=>dkey(day)+"_"+spot.id+"_"+s.id;
+
+/* routing */
+function route(){
+  let v=(location.hash||"#home").slice(1);if(!["home","spots","ticket"].includes(v))v="home";
+  ["home","spots","ticket"].forEach(n=>{$("v-"+n).hidden=n!==v});
+  document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(v==="ticket")renderTicket();
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);
+
+/* spots + booking */
+function renderSpots(){
+  const box=$("spotList");box.textContent="";
+  SPOTS.forEach(s=>{
+    const b=el("button","spot");b.type="button";b.setAttribute("aria-pressed",spot&&spot.id===s.id?"true":"false");
+    b.append(el("span",null,s.name),el("span","dir",s.dir));
+    b.onclick=()=>{spot=s;slot=null;say("");$("book").hidden=false;renderAll();$("book").scrollIntoView({block:"start"})};
+    box.append(b);
+  });
+}
+function renderDays(){
+  const box=$("days");box.textContent="";
+  [0,1,2].forEach(o=>{const b=el("button","day",dlabel(o));b.type="button";b.setAttribute("aria-pressed",o===day?"true":"false");b.onclick=()=>{day=o;slot=null;renderSlots()};box.append(b)});
+}
+function renderSlots(){
+  if(!spot)return;
+  renderDays();
+  const box=$("slots");box.textContent="";const nowH=new Date().getHours();
+  if(slot&&booked.has(bid(slot)))slot=null;
+  SLOTS.forEach(s=>{
+    const taken=booked.has(bid(s)),past=day===0&&s.h+1<=nowH;
+    const b=el("button","slot"+(s.peak?" peak":""));b.type="button";
+    b.append(el("span",null,s.label),el("small",null,taken?"Booked":past?"Over":s.peak?"Peak time":"Available"));
+    b.disabled=past;b.setAttribute("aria-pressed",slot&&slot.id===s.id?"true":"false");
+    b.onclick=()=>{slot=s;renderSlots()};box.append(b);
+  });
+  $("go").disabled=!slot;
+}
+function renderAll(){renderSpots();$("bookTitle").textContent=spot.name+" · "+spot.dir;renderSlots()}
+function say(t,c){const m=$("msg");m.textContent=t;m.className="msg "+(c||"")}
+function mkcode(){const c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let s="ALC-";for(let i=0;i<5;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
+
+$("go").onclick=async()=>{
+  const a=$("a").value.trim(),b=$("b").value.trim();
+  if(!a||!b){say("Enter both names to book.","err");return}
+  if(!slot||!spot)return;
+  ticket={place:spot.name+" ("+spot.dir+")",date:dlabel(day)+", "+dkey(day),time:slot.label,a:a,b:b,code:mkcode()};
+  try{localStorage.setItem("alc-ticket",JSON.stringify(ticket))}catch(e){}
+  slot=null;location.hash="#ticket";
+};
+
+/* ticket */
+function logoSvg(){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");const u=document.createElementNS("http://www.w3.org/2000/svg","use");u.setAttribute("href","#logo");s.append(u);s.setAttribute("aria-hidden","true");return s}
+function renderTicket(){
+  const box=$("tix");box.textContent="";
+  if(!ticket){box.append(el("p","sub","You have no ticket yet. Book a slot to get one."));const a=el("a","btn","Find a spot");a.href="#spots";box.append(a);return}
+  const t=el("div","ticket"),top=el("div","top"),h=el("div");
+  top.append(logoSvg());h.append(el("h3",null,"Slot booked"),el("small",null,"Amrita Lovers Community"));top.append(h);
+  const d=el("dl");[["Place",ticket.place],["Date",ticket.date],["Time",ticket.time],["For",ticket.a+" & "+ticket.b]].forEach(r=>{d.append(el("dt",null,r[0]),el("dd",null,r[1]))});
+  const c=el("div","code");c.append(el("span",null,ticket.code),el("small",null,"Show this code"));
+  t.append(top,d,c);box.append(t);
+  const acts=el("div","acts");
+  const b=el("button","btn","Download ticket");b.type="button";b.onclick=download;acts.append(b);
+  const n=el("a","btn ghost","Book another slot");n.href="#spots";acts.append(n);box.append(acts);const sh=el("div");sh.id="shot";box.append(sh);
+}
+function wrapT(ctx,txt,x,y,max,lh){const w=txt.split(" ");let l="";w.forEach(k=>{const t=l?l+" "+k:k;if(ctx.measureText(t).width>max&&l){ctx.fillText(l,x,y);y+=lh;l=k}else l=t});ctx.fillText(l,x,y);return y}
+async function draw(){
+  try{
+    try{await document.fonts.load("800 40px 'Bricolage Grotesque'")}catch(e){}
+    const c=document.createElement("canvas");c.width=1000;c.height=600;const x=c.getContext("2d");
+    x.fillStyle="#fff7f8";x.fillRect(0,0,1000,600);
+    x.fillStyle="#d63a68";x.fillRect(0,0,1000,120);
+    x.fillStyle="#fff";x.textBaseline="alphabetic";x.font="800 44px 'Bricolage Grotesque',Arial Black,sans-serif";x.fillText("Slot booked",40,70);
+    x.font="500 22px 'DM Sans',Arial,sans-serif";x.fillText("Amrita Lovers Community",40,102);
+    x.fillStyle="#4a1230";let y=190;
+    [["Place",ticket.place],["Date",ticket.date],["Time",ticket.time],["For",ticket.a+" & "+ticket.b]].forEach(r=>{
+      x.fillStyle="#8a5a6e";x.font="500 24px 'DM Sans',Arial,sans-serif";x.fillText(r[0],40,y);
+      x.fillStyle="#4a1230";x.font="700 30px 'DM Sans',Arial,sans-serif";y=wrapT(x,r[1],200,y,740,36)+62});
+    x.strokeStyle="#f2c3d1";x.lineWidth=3;x.setLineDash([12,10]);x.beginPath();x.moveTo(40,490);x.lineTo(960,490);x.stroke();
+    x.fillStyle="#d63a68";x.font="800 54px 'Bricolage Grotesque',Arial Black,sans-serif";x.fillText(ticket.code,40,560);
+    return c;
+  }catch(e){}
+}
+
+async function download(){
+  const c=await draw();if(!c)return;
+  let ok=false;
+  if(dl){try{const blob=await new Promise(r=>c.toBlob(r,"image/png"));await dl.save({filename:"amrita-lovers-ticket.png",data:blob});ok=true}catch(e){}}
+  if(!ok){const s=$("shot");s.textContent="";const i=new Image();i.src=c.toDataURL("image/png");i.alt="Your ticket";i.style.cssText="max-width:100%;border-radius:16px;border:2px solid var(--line);margin-top:16px";s.append(el("p","sub","Press and hold the ticket image to save it to your phone."),i)}
+}
+/* start */
+renderSpots();route();
+(async()=>{
+  try{dl=window.claude?await window.claude.use("downloads"):null;if(dl&&!$("v-ticket").hidden)renderTicket()}catch(e){}
+})();
+</script>
+</body>
+</html>
